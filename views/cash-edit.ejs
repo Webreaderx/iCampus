@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+
+        .nav {
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .log {
+            height: 40px;
+        }
+
+        .container {
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+
+        .option {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list a {
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+
+        .list a:hover {
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+
+        .logout {
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+         #bot{
+            background-color: rgb(18, 140, 177);
+        }
+
+        .logout a {
+            color: white;
+        }
+
+        .mainbar {
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            box-sizing: border-box;
+            overflow: scroll;
+
+            flex-direction: column;
+        }
+
+        .set {
+            width: 100%;
+            padding-left: 10px;
+            display: flex;
+            align-items: center;
+
+        }
+
+        .field {
+            height: 30px;
+            width: 290px;
+            border: 1px solid rgb(66, 66, 66);
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+
+        }
+        input{
+            height: 100%;
+            width: 100%;
+            outline: none;
+            border: none;
+            font-size: 18px;
+        }
+        .sub{
+            width: 140px;
+            height: 50px;
+            cursor: pointer;
+            margin-left: 200px;
+            margin-top: 20px;
+            background-color: rgba(77, 175, 255, 0.849);
+            border-radius: 2px;
+        }
+        .sub:hover{
+            background-color: rgba(34, 116, 148, 0.945);
+            box-shadow: 0 0 12px rgba(128, 128, 128, 0.459);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a onclick="track1()" id="bot" >Home</a></li>
+                    <li class="list"><a onclick="track2()" >Create Receipt</a></li>
+                    <li class="list"><a onclick="track3()" >All Receipt</a></li>
+                    <li class="list"><a onclick="track4()" >Search</a></li>
+                </ul>
+                <div class="logout">
+                    <a href="/cash/logout">Logout</a>
+                    <p><%=cash.email%></p>
+
+                </div>
+            </div>
+            <div class="mainbar">
+                <h1>Update Details</h1>
+                <form action="/cash/update" method="post">
+                    <div class="set">
+                        <div class="field">Name</div>
+                        <div class="field"><%=cash.name%></div>
+                    </div>
+                    <div class="set">
+                        <div class="field">Staff Id</div>
+                        <div class="field"><%=cash.staffid%></div>
+                    </div>
+                    <div class="set">
+                        <div class="field">E.mail</div>
+                        <div class="field"><%=cash.email%></div>
+                    </div>
+                    
+                    <div class="set">
+                        <div class="field">Mobile.No</div>
+                        <div class="field"><input type="number" name="mobile"></div>
+                    </div>
+                    
+                    <div class="set">
+                        <div class="field">Address</div>
+                        <div class="field"><input type="text" name="add"></div>
+                    </div>
+                    <input type="submit" value="submit" class="sub">
+                </form>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function track1(){
+            window.location.replace(`/cash/home`);
+        }
+        function track2(){
+            window.location.replace(`/cash/cr-receipt`);
+        }
+        function track3(){
+            window.location.replace(`/cash/receipts`);
+        }
+        function track4(){
+            window.location.replace(`/cash/search`);
+        }
+    </script>
+</body>
+
+</html>

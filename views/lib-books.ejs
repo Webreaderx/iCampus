@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+        .nav{
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+        .log{
+            height: 40px;
+        }
+        .container{
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+        .sidebar{
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+        .option{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .list{
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+        .list a{
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+        .list a:hover{
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+         #bot{
+            background-color: rgb(18, 140, 177);
+        }
+        .logout{
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+        .logout a{
+            color: white;
+        }
+        .mainbar{
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            /* justify-content: center; */
+            flex-direction: column;
+            font-family: sans-serif;
+            overflow: scroll;
+        }
+        .books{
+            height: 100%;
+            width: 100%;
+            
+            display: flex;
+            flex-wrap: wrap;
+        }
+        #orange{
+            background-color: rgb(231, 117, 24);
+        }
+        .book{
+            height: 200px;
+            width: 150px;
+            background-color: rgb(21, 114, 131);
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all;
+            transition-duration: 0.2s;
+        }
+        .book:hover{
+            transform: scale(1.04);
+            box-shadow: 0 0 10px rgba(73, 73, 73, 0.61);
+            color: white;
+        }
+        .dp{
+            height: 140px;
+            width: 140px;
+            background-color: white;
+            margin-top: 5px;
+        }
+        .bname{
+            /* background-color: red; */
+            width: 100%;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 12px;
+            padding-left: 10px;
+        }
+       
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+        
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a onclick="track1()" >Home</a></li>
+                    <li class="list"><a onclick="track2()" id="bot" >All Books</a></li>
+                    <li class="list"><a onclick="track3()" >Issue Books</a></li>
+                    <li class="list"><a onclick="track4()" >Requested Books</a></li>
+                    <li class="list"><a onclick="track5()" >Return Book</a></li>
+                </ul>
+                <div class="logout">
+                    <a href="/staff/logout">Logout</a>
+                    <p><%=library.email%></p>
+                    
+                </div>
+            </div>
+            <div class="mainbar">
+               <h1>Your Books</h1>
+               
+               <div class="books">
+                <div class="book" id="orange">
+                        <a onclick="display()" class="dp"></a>
+                        <div class="bname">
+                            <p>Add Books</p>
+                            <p></p>
+                        </div>
+                    </div>
+                <% if(books.length > 0){ %>
+                <% books.forEach(function(book){%>
+                    
+                    <div class="book">
+                        <div class="dp"></div>
+                        <div class="bname">
+                            <p><%=book.bid%></p>
+                            <p><%=book.bname%></p>
+                        </div>
+                    </div>
+                    <% })%>
+                    <% }else {%>
+                        <% }%>
+                    
+                    
+                    
+               </div>
+                
+            </div>
+
+        </div>
+    </div>
+    <script>
+        
+        function track1(){
+            window.location.replace(`/staff/home`);
+        }
+        function track2(){
+            window.location.replace(`/staff/books`);
+        }
+        function track3(){
+            window.location.replace(`/staff/allticket`);
+        }
+        function track4(){
+            window.location.replace(`/staff/request`);
+        }
+        function track5(){
+            window.location.replace(`/staff/return`);
+        }
+        function display(){
+            window.location.replace(`/staff/book-cr`);
+        }
+
+    </script>
+</body>
+
+</html>

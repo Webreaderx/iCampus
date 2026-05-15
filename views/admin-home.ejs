@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+        .nav{
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+        .log{
+            height: 40px;
+        }
+        .container{
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+        .sidebar{
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+        .option{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .list{
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+        .list a{
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+        .list a:hover{
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+         #bot{
+            background-color: rgb(18, 140, 177);
+        }
+        .logout{
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+        .logout a{
+            color: white;
+        }
+        .mainbar{
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .dp{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content:center;
+            
+        }
+        .profile{
+            height: 100px;
+            width: 100px;
+            background-color: gray;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .emailid{
+            display: flex;
+            flex-direction: column;
+            
+        }
+        .details{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        .p1{
+            display: flex;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+         .all{
+            width: calc(100%/4);
+            display: flex;
+            align-items: center;
+            border: 1px solid gray;
+            padding: 10px;
+            overflow: hidden;
+            height: 40px;
+        }
+        .edit{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: end;
+            padding-right:20px ;
+        }
+        .edit1{
+            text-decoration: none;
+            background-color: rgb(43, 152, 255);
+            color: white;
+            padding: 10px;
+            margin: 20px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+        
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a href="" id="bot" >Home</a></li>
+                    <li class="list"><a href="/admin/libshow" >Create Library Account</a></li>
+                    <li class="list"><a href="/admin/cashshow" >Create management Account</a></li>
+                    <li class="list"><a href="/admin/receipts" >Create Receipt</a></li>
+                    <li class="list"><a href="/admin/app" >Application</a></li>
+                </ul>
+                <div class="logout">
+                    <a href="/admin/logout">Logout</a>
+                    <p><%=admin.email%></p>
+                    
+                </div>
+            </div>
+            <div class="mainbar">
+                <div class="dp">
+                    <div class="profile"></div>
+                    <div class="emailid">
+                        <h2 class="name"><%=admin.name%></h2>
+                        <h3 class="email"><%=admin.email%></h3>
+                    </div>
+                </div>
+                <div class="details">
+                    <div class="p1">
+                        <p class="all">Name</p>
+                        <p class="all"><%=admin.name%></p>
+                        <p class="all">College.Id</p>
+                        <p class="all"><%=admin.clgid%></p>
+                    </div>
+                    <div class="p1">
+                        <p class="all">Username</p>
+                        <p class="all"><%=admin.name%></p>
+                        <p class="all">Email</p>
+                        <p class="all"><%=admin.email%></p>
+                    </div>
+                    
+                    <div class="p1">
+                        <p class="all">Mobile.No</p>
+                        <p class="all"><%=admin.mobile%></p>
+                        <p class="all">College Address</p>
+                        <p class="all"><%=college.add%></p>
+                    </div>
+                </div>
+                <div class="edit">
+                    <a href="/admin/update" class="edit1">Edit</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        
+        
+    </script>
+</body>
+
+</html>

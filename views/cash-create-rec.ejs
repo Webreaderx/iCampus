@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+        .nav{
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+        .log{
+            height: 40px;
+        }
+        .container{
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+        .sidebar{
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+        .option{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .list{
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+        .list a{
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+        .list a:hover{
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+        .logout{
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+         #bot{
+            background-color: rgb(18, 140, 177);
+        }
+        .logout a{
+            color: white;
+        }
+        .mainbar{
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            /* align-items: center; */
+            /* justify-content: center; */
+            overflow: scroll;
+            flex-direction: column;
+        }
+        .slab{
+            display: flex;
+            padding-left: 14px;
+        }
+        .al{
+            width: 240px;
+            height: 34px;
+            border: 1px solid rgb(56, 56, 56);
+            display: flex;
+            align-items: center;
+            font-family: sans-serif;
+            padding-left: 10px;
+        }
+        input{
+            height: 100%;
+            width: 100%;
+            outline: none;
+            border: none;
+            font-size: 16px;
+        }
+        .sub{
+            height: 40px;
+            width: 120px;
+            margin-left: 190px;
+            margin-top: 20px;
+            cursor: pointer;
+            background-color: rgb(32, 109, 153);
+            border-radius: 3px;
+            color: white;
+        }
+        .sub:hover{
+            background-color: rgb(37, 121, 170);
+            box-shadow: 0 0 5px rgb(71, 71, 71);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+        
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a onclick="track1()"  >Home</a></li>
+                    <li class="list"><a onclick="track2()" id="bot">Create Receipt</a></li>
+                    <li class="list"><a onclick="track3()" >All Receipt</a></li>
+                    <li class="list"><a onclick="track4()" >Search</a></li>
+                    
+                </ul>
+                <div class="logout">
+                    <a href="/cash/logout">Logout</a>
+                    <p><%=cash.email%></p>
+                    
+                </div>
+            </div>
+            <form action="/cash/cr-receipt" method="post" class="mainbar">
+                <h2>Create Receipt</h2>
+                <div class="slab">
+                    <div class="al">Name</div>
+                    <div class="al"><input type="text" name="name" required placeholder="Enter std Name"></div>
+                </div>
+                <div class="slab">
+                    <div class="al">Roll.No</div>
+                    <div class="al"><input type="text" name="roll" required placeholder="Enter std Roll.no"></div>
+                </div>
+                <div class="slab">
+                    <div class="al">Ammount</div>
+                    <div class="al"><input type="number" name="ammount" required placeholder="Enter Ammount"></div>
+                </div>
+                <input type="submit" value="Paid" class="sub">
+                
+                
+            </form>
+
+        </div>
+    </div>
+    <script>
+        function track1(){
+            window.location.replace(`/cash/home`);
+        }
+        function track2(){
+            window.location.replace(`/cash/cr-receipt`);
+        }
+        function track3(){
+            window.location.replace(`/cash/receipts`);
+        }
+        function track4(){
+            window.location.replace(`/cash/search`);
+        }
+    </script>
+</body>
+
+</html>

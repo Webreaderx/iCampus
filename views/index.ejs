@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        .nav{
+            width:100%;
+            /* height: 3.6em; */
+            height: 4em;
+            display: flex;
+            align-items: center;
+            background-color: rgb(1, 86, 97);
+            color: white;
+            overflow: hidden;
+            
+        }
+        hr{
+            width: 95%;
+            margin: auto;
+        }
+        .logo{
+            width:90px;
+            display: flex;
+            font-size: 2em;
+            font-family: sans-serif;
+            padding-left: 10px;
+            z-index: 2;
+            width: 200px;
+            
+        }
+        .college{
+            
+            width:100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-weight: 100;
+        }
+        .container{
+            height: 430px;
+            width:100%;
+            /* background-color: aqua; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: rgb(202, 249, 255);
+        }
+        .let{
+            font-family: sans-serif;
+            font-size: 130px;
+            animation: boom 5.6s linear infinite;
+            transition: all;
+            display: flex;
+            position: absolute;
+            opacity: 0;
+        }
+        
+        @keyframes boom{
+            0%{
+                opacity: 0;
+                transform: scale(0.4);
+            }
+            12%{
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            16%{
+                opacity: 0;
+                
+            }
+            100%{
+                opacity: 0;
+            }
+        }
+        .line{
+            width:80%;
+            height: 140px;
+            /* background-color: gray; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tank1{
+            height: 100%;
+            width: 40%;
+            /* background-color: orange; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tank2{
+            height: 100%;
+            width: 60%;
+            /* background-color: red; */
+            display: flex;
+            align-items: center;
+        }
+        .build{
+            display: flex;
+            position: absolute;
+            left:43%;
+            animation: build 5.6s linear infinite;
+            font-size: 70px;
+            transition: all;
+            opacity: 0;
+            
+            
+        }
+        @keyframes build{
+            17%{
+                left: 43%;
+                transform: scale(1.3);
+                opacity: 0;
+                
+            }
+            30%{
+                left :26%;
+                transform: scale(1);
+                opacity: 1;
+            }
+            96%{
+                left :26%;
+                transform: scale(1);
+                opacity: 1;
+            }
+            100%{
+                left :26%;
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .lines{
+            font-size: 70px;
+            display: flex;
+            position: absolute;
+            opacity: 0;
+            animation: lines 5.6s linear infinite;
+            animation-delay: calc(1.1s*var(--i));
+        }
+        @keyframes lines{
+            0%{
+                opacity: 0;
+            }
+            15%{
+                opacity: 0;
+            }
+            27%{
+                opacity: 1;
+            }
+            45%{
+                opacity: 0;
+            }
+            100%{
+                opacity: 0;
+            }
+        }
+        .log{
+            display: flex;
+            height: 40px;
+        }
+        .name{
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        .para{
+            font-family: sans-serif;
+            padding: 35px;
+            /* background-color: rgb(212, 255, 255); */
+            padding-right: 20%;
+        }
+        .view{
+            font-size: 60px;
+            cursor: pointer;
+        }
+        .side{
+            position: absolute;
+            height: 100%;
+            width:300px;
+            background-color: rgb(11, 94, 109);
+            top:0px;
+            z-index: 2;
+            right: -300px;
+        }
+        .side{
+            display: flex;
+            box-sizing: border-box;
+            
+        }
+        .active{
+            animation: sidebar 0.8s linear forwards;
+        }
+        .inactive{
+            animation: sidebar2 1s linear forwards;
+        }
+        @keyframes sidebar{
+            0%{
+                right:-300px
+
+            }
+            100%{
+                right: 0px;
+            }
+        }
+        @keyframes sidebar2{
+            0%{
+                right:0px
+
+            }
+            100%{
+                right: -300px;
+            }
+        }
+        .list{
+            list-style: none;
+            width: 100%;
+        }
+        .option{
+            height: 52px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            
+            width: 100%;
+            
+        }
+        a{
+            color: white;
+            text-decoration: none;
+            height: 100%;
+            width: 100%;
+            padding-left: 20px;
+             display: flex;
+            align-items: center;
+            
+        }
+        a:hover{
+            background-color: rgb(29, 233, 233);
+            color: black;
+            box-shadow: inset 0 0 2px gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+        <div class="college"><h1>ADVANCED COLLEGE OF ENGINEERING</h1></div>
+        <div class="view" id="view1">=</div>
+    </div>
+    <div class="side" id="side1">
+        <ul class="list">
+            <li class="option"><a href="/">Home</a></li>
+            <li class="option"><a href="/student/login">Student Login</a></li>
+            <li class="option"><a href="/staff/login">Library Login</a></li>
+            <li class="option"><a href="/cash/login">Management Login</a></li>
+            <li class="option"><a href="/admin/login">Admin Login</a></li>
+        </ul>
+    </div>
+    <hr>
+    <div class="container">
+        <h1 class="let">Let's</h1>
+         <div class="line">
+            <div class="tank1">
+                <h1 class="build">Build</h1>
+            </div>
+            <div class="tank2">
+                <h1 class="lines" style="--i:1">Your Career</h1>
+                <h1 class="lines" style="--i:2">Your Future</h1>
+                <h1 class="lines" style="--i:3">Your Goals</h1>
+            </div>
+         </div>
+    </div>
+    <div class="about">
+        <h1 class="name">Welcome to Advanced Institute of Technology and Management (AITM)</h1>
+        <p class="para">Advanced Institute of Technology and Management (AITM) was established in the year 2006 and is the first engineering college in Palwal District.  It is a premier institute of northern India imparting quality education in various courses like B. Tech, M. Tech, MBA, BBA, MCA and BCA.  AITM is approved by AICTE, MHRD (Govt. of India) and DTE (Haryana) and affiliated to J.C. Bose University of Science & Technology, YMCA, Faridabad. This institute is highly acclaimed in academic circles and by the students and the general public for its contribution to the society in producing top class professionals in the fields of engineering, technology and management. AITM has the most modern infrastructure, well-equipped laboratories having sophisticated instruments, air conditioned library, highly experienced and dedicated faculty members.  AITM is proud to provide an atmosphere conducive to learning and is always bustling with academic and extra-curricular activities.</p>
+    </div>
+    <script>
+        let view1 = document.getElementById("view1");
+        let side1 = document.getElementById("side1");
+
+        view1.addEventListener("click",()=>{
+            side1.classList.remove("inactive");
+            side1.classList.add("active");
+        })
+        side1.addEventListener("mouseleave",()=>{
+            side1.classList.remove("active");
+            side1.classList.add("inactive");
+        })
+    </script>
+</body>
+</html>

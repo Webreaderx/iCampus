@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+
+        .nav {
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .log {
+            height: 40px;
+        }
+
+        .container {
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+
+        .option {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list a {
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+         #bot{
+            background-color: rgb(18, 140, 177);
+        }
+
+        .list a:hover {
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+
+        .logout {
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+
+        .logout a {
+            color: white;
+        }
+
+        .mainbar {
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            /* align-items: center;
+            justify-content: center; */
+            flex-direction: column;
+            overflow: scroll;
+            padding-left: 10px;
+        }
+
+        .book {
+            height: 200px;
+            width: 150px;
+            background-color: rgb(21, 114, 131);
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            text-shadow: 0 0 5px rgb(0, 0, 0);
+            margin-left: 125px;
+        }
+
+        .dp {
+            height: 140px;
+            width: 140px;
+            background-color: white;
+            margin-top: 5px;
+        }
+
+        .bname {
+            /* background-color: red; */
+            width: 100%;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 12px;
+            padding-left: 10px;
+        }
+
+        #orange {
+            background-color: rgb(231, 117, 24);
+        }
+
+        #cap {
+            color: rgb(35, 255, 53);
+            font-weight: bold;
+        }
+
+        .red {
+            color: rgb(255, 95, 36);
+            font-weight: bold;
+        }
+
+        .green {
+            color: greenyellow;
+        }
+        .dt{
+            display: flex;
+            flex-direction: row;
+        }
+        .bx{
+            width: 200px;
+            border: 1px solid rgb(59, 59, 59);
+            padding: 9px;
+            font-family: sans-serif;
+        }
+        .ret{
+            width:100px;
+            height: 40px;
+            background-color: rgb(202, 202, 29);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            border-radius: 3px;
+            text-decoration: none;
+            color: black;
+            font-family: sans-serif;
+        }
+        .ret:hover{
+            background-color: rgb(180, 180, 26);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a onclick="track1()" >Home</a></li>
+                    <li class="list"><a onclick="track2()" >All Books</a></li>
+                    <li class="list"><a onclick="track3()" >Issue Books</a></li>
+                    <li class="list"><a onclick="track4()" >Requested Books</a></li>
+                    <li class="list"><a onclick="track5()" id="bot" >Return Book</a></li>
+                </ul>
+                <div class="logout">
+                    <a href="/staff/logout">Logout</a>
+                    <p>
+                        <%=library.email%>
+                    </p>
+
+                </div>
+            </div>
+            <div class="mainbar">
+                <div class="book">
+                    <div class="dp"></div>
+                    <div class="bname">
+                        <p>
+                            <%=ticket.book.bid%>
+                        </p>
+                        <p>
+                            <%=ticket.book.bname%>
+                        </p>
+                        <% if(ticket.flag===0){%>
+                            <p class="red">Requested</p>
+                            <%} else{ %>
+                                <p class="green">Issued</p>
+                                <% }%>
+
+                                    <!-- <p id="cap"><%=ticket.flag===0? "Requested":"Issued"%></p> -->
+                    </div>
+                </div>
+                <div class="dt">
+                    <p class="bx">Name</p>
+                    <p class="bx"><%=ticket.student.name%></p>
+                </div>
+                <div class="dt">
+                    <p class="bx">Roll.No</p>
+                    <p class="bx"><%=ticket.student.roll%></p>
+                </div>
+                <div class="dt">
+                    <p class="bx">Course</p>
+                    <p class="bx"><%=ticket.student.course%></p>
+                </div>
+                <div class="dt">
+                    <p class="bx">Mobile</p>
+                    <p class="bx"><%=ticket.student.mobile%></p>
+                </div>
+                <div class="dt">
+                    <p class="bx">Book No of lib</p>
+                    <p class="bx"><%=ticket.flag%></p>
+                </div>
+                <a href="/staff/delete1/<%=ticket._id%>" class="ret">Return</a>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        
+        function track1(){
+            window.location.replace(`/staff/home`);
+        }
+        function track2(){
+            window.location.replace(`/staff/books`);
+        }
+        function track3(){
+            window.location.replace(`/staff/allticket`);
+        }
+        function track4(){
+            window.location.replace(`/staff/request`);
+        }
+        function track5(){
+            window.location.replace(`/staff/return`);
+        }
+    </script>
+</body>
+
+</html>

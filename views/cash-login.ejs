@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .box{
+            height: 100vh;
+            width: 100%;
+            background-color: rgb(194, 253, 245);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container{
+            width:80%;
+            height: 80%;
+            background-color: white;
+            display: flex;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .formfill{
+            height: 100%;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        input{
+            width:62%;
+            height: 30px;
+            margin: 8px;
+            outline: none;
+            background-color: rgba(236, 236, 236, 0.76);
+            border: none;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .sub{
+            display:flex ;
+            align-items: center;
+            justify-content: center;
+            padding: none;
+            background-color: rgb(37, 104, 98);
+            padding: 0px;
+            height: 45px;
+            border-radius: 26px;
+            color: white;
+            cursor: pointer;
+        }
+        .slider{
+            height: 100%;
+            width: 50%;
+            background-color: rgb(10, 48, 63);
+            position: absolute;
+            margin-left: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            overflow: hidden;
+            border-radius: 10px;
+            
+        }
+        .active{
+            animation: slider 0.6s linear forwards;
+            
+        }
+        .inactive{
+            animation: slider2 0.6s linear forwards;
+
+        }
+        @keyframes slider{
+            0%{
+                margin-left: 50%;
+            }
+            100%{
+                margin-left: 0%;
+            }
+        }
+        @keyframes slider2{
+            0%{
+                margin-left: 0%;
+            }
+            100%{
+                margin-left: 50%;
+            }
+        }
+        .boom{
+            width:150px;
+            height: 44px;
+            /* background-color: rgba(179, 237, 255, 0.884); */
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+            user-select: none;
+            cursor: pointer;
+            box-shadow: 0 0 7px rgb(183, 255, 255);
+            border: 2px solid white;
+        }
+        .boom:hover{
+            background-color: white;
+            color: black;
+        }
+        #chupki{
+            display: flex;
+            height: 10px;
+            width: 10px;
+            
+            visibility: visible;
+        }
+        #welcome{
+            font-family: sans-serif;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 10px;
+        }
+        #slogan{
+            font-family: sans-serif;
+            margin: 20px;
+            display: flex;
+            text-align: center;
+        }
+        #chupki1{
+            height: 87px;
+            width: 97px;
+            position: absolute;
+            background-color: yellow;
+            box-shadow: 0 0 70px yellow;
+            filter: blur(40px);
+            top:10px;
+            right: 10px;
+            opacity: 0.6;
+
+        }
+        #chupki2{
+            height: 157px;
+            width: 77px;
+            position: absolute;
+            background-color: rgb(0, 165, 36);
+            box-shadow: 0 0 70px rgb(0, 163, 22);
+            filter: blur(40px);
+            bottom:10px;
+            left: 10px;
+            opacity: 0.7;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="container">
+            <form action="/cash/login" class="formfill" method="post">
+                <h1>Sign In</h1>
+                <p>Sign in with your user account</p>
+                <input type="text" placeholder="Email" name="email">
+                <input type="password" placeholder="password" name="password">
+                <input type="submit" value="Sign In" class="sub">
+            </form>
+            <form action="/cash/create" method="post" class="formfill" >
+                <h1>Create Account</h1>
+                <p>Create your user account</p>
+                <input type="text" placeholder="Username" name="username">
+                <input type="text" placeholder="Staff Id" name="staffid">
+                <input type="text" placeholder="Email" name="email">
+                <input type="password" placeholder="password" name="password">
+                <input type="submit" value="Create Account" class="sub">
+            </form>
+            <div class="slider" id="slider1">
+                <div id="welcome">Management Panel</div>
+                <div id="slogan">Register with your personal details to use all of site feature</div>
+
+                <div class="boom" id="boom1">Create Account</div>
+                <div id="chupki"></div>
+                <div id="chupki1"></div>
+                <div id="chupki2"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let slider1 = document.getElementById("slider1");
+        let boom1=document.getElementById("boom1");
+        let chupki=document.getElementById("chupki");
+        boom1.addEventListener("click",()=>{
+            if(chupki.style.visibility!=="hidden"){
+                
+                chupki.style.visibility="hidden"
+                slider1.classList.remove('inactive');
+                slider1.classList.add("active");
+                boom1.innerHTML="Sign In"
+            }
+            else{
+                chupki.style.visibility="visible"
+                slider1.classList.add("inactive");
+                slider1.classList.remove('active');
+                boom1.innerHTML="Create Account"
+            }
+        })
+    </script>
+</body>
+</html>

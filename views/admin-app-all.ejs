@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .box {
+            height: 100vh;
+            width: 100%;
+            background-color: rgba(146, 251, 255, 0.712);
+        }
+
+        .nav {
+            height: 10%;
+            width: 100%;
+            background-color: rgb(0, 80, 104);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .log {
+            height: 40px;
+        }
+
+        .container {
+            height: 90%;
+            width: 100%;
+            display: flex;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 23%;
+            background-color: rgb(0, 80, 104);
+            box-sizing: border-box;
+            border-top: 2px solid white;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+
+        .option {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list {
+            width: 100%;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list a {
+            /* background-color: red; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-family: sans-serif;
+            text-decoration: none;
+            color: white;
+        }
+
+        .list a:hover {
+            background-color: rgb(18, 140, 177);
+            color: black;
+        }
+
+        .logout {
+            display: flex;
+            flex-direction: column;
+            color: rgb(194, 194, 194);
+            padding-left: 20px;
+        }
+
+        #bot {
+            background-color: rgb(18, 140, 177);
+        }
+
+        .logout a {
+            color: white;
+        }
+
+        .mainbar {
+            width: 77%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            overflow: scroll;
+            flex-direction: column;
+        }
+
+        .app {
+            width: 700px;
+            padding: 20px;
+            padding-top: 0px;
+            margin-left: 10px;
+            box-shadow: 0 0 12px;
+            border-radius: 3px;
+            font-family: sans-serif;
+            margin-top: 14px;
+            white-space: pre-wrap;
+            padding-bottom: 0px;
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .subject {
+            color: rgb(27, 68, 95);
+            /* margin-bottom: -10px; */
+        }
+
+        .status {
+            width: 100%;
+            display: flex;
+            align-items: end;
+            justify-content: end;
+            padding: 12px;
+            margin-top: -12px;
+            flex-direction: column;
+        }
+
+        .status1 {
+            /* background-color: rgba(255, 196, 0, 0.699); */
+            padding: 9px;
+            border-radius: 6px;
+            /* border: 2.3px solid orange; */
+        }
+        .status2 {
+            background-color: rgba(90, 241, 128, 0.699);
+            padding: 9px;
+            border-radius: 6px;
+            border: 2.3px solid rgb(20, 141, 16);
+        }
+        .status3 {
+            background-color: rgba(255, 131, 60, 0.76);
+            padding: 9px;
+            border-radius: 6px;
+            border: 2.3px solid rgb(172, 43, 43);
+        }
+
+        .jack {
+            width: 700px;
+            margin-left: 10px;
+            padding: 16px;
+            border: 3px solid rgb(33, 96, 126);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: sans-serif;
+            color: rgb(49, 49, 49);
+            margin-top: 14px;
+        }
+
+        .jack1 {
+            background-color: rgb(35, 80, 110);
+            height: 40px;
+            width: 130px;
+            position: absolute;
+            right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .jack1:hover {
+            background-color: rgb(48, 110, 151);
+            box-shadow: 0 0 4px rgba(53, 53, 53, 0.486);
+        }
+        .addl{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: end;
+            padding-right: 30px;
+            margin-bottom: 10px;
+        }
+        .addli{
+            background-color: rgb(72, 187, 233);
+            text-decoration: none;
+            display: flex;
+            padding: 10px;
+            color: black;
+            border-radius: 3px;
+
+        }
+        .addli:hover{
+            background-color: rgb(54, 139, 173);
+            color: white;
+        }
+
+          .status1 {
+           
+            
+            display: flex;
+            align-items: center;
+            
+        }
+        .broker{
+            padding: 10px;
+            text-decoration: none;
+            color: rgb(33, 37, 51);
+            
+            
+        }
+        #acp{
+            border: 2px solid #62d762;
+            background-color: rgb(154 255 146 / 87%);
+        }
+        #rej{
+            border: 2px solid #d76262;
+            background-color: rgba(255, 146, 146, 0.87);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="nav">
+            <div class="logo"><img src="AEI_Logo3.png" alt="" class="log"></div>
+            <div class="college">
+                <h1>ADVANCED COLLEGE OF ENGINEERING</h1>
+            </div>
+
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <ul class="option">
+                    <li class="list"><a href=""  >Home</a></li>
+                    <li class="list"><a href="/admin/libshow" >Create Library Account</a></li>
+                    <li class="list"><a href="/admin/cashshow" >Create management Account</a></li>
+                    <li class="list"><a href="/admin/receipts" >Create Receipt</a></li>
+                    <li class="list"><a href="" id="bot">Application</a></li>
+                </ul>
+                <div class="logout">
+                    <a href="/admin/logout">Logout</a>
+                    <p>
+                        <%=admin.email%>
+                    </p>
+
+                </div>
+            </div>
+            <div class="mainbar">
+                <h1>Application</h1>
+                <div class="addl"><a href="" class="addli">All Applications</a></div>
+
+                <% if(application.length> 0){%>
+
+                    <% application.forEach(function(e){%>
+                        <div class="app">
+                            <div class="section">
+                                <h3 class="subject">Sub: <%= e.sub%></h3>
+                                <p><%=e.fdate%></p>
+                            </div><%=e.application%>
+                                <div class="status">
+                                    <div class="status1">
+                                        <a href="/admin/acp/<%=e._id%>" id="acp" class="broker">Accept</a><a href="/admin/rej/<%=e._id%>" id="rej" class="broker">Reject</a>
+                                    </div>
+                                        <%if(e.flag===0){%>
+
+                                                <div class="status1">Requested</div>
+                                        <%} else if(e.flag===1){%>
+                                                <div class="status2">Accepted</div>
+
+                                        <%} else{%>
+                                                <div class="status3">Rejected</div>
+
+                                        <%}%>
+                                </div>
+                        </div>
+                        <%})%>
+
+                            <%} else{%>
+
+                                <%}%>
+
+
+            </div>
+
+        </div>
+    </div>
+    <script>
+        // function preventBack(){
+        //     window.history.forward();
+        // }
+        // setTimeout("preventBack()", 0);
+        // window.onunload=function(){null};
+    </script>
+</body>
+
+</html>
